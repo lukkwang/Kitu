@@ -70,7 +70,7 @@ class YoloDetector(private val appContext: Context)
             val inputW = AppConfig.MODEL_INPUT_SIZE_X
             val inputH = AppConfig.MODEL_INPUT_SIZE_Y
 
-            // // Pad, then resize to model input size (reuse existing padBottomRightSquare)
+            // // Pad, then resize to model input size
             val resizePadBitmap = padBottomRightSquare(bitmap, AppConfig.MODEL_INPUT_SIZE_X, AppConfig.MODEL_INPUT_SIZE_Y)
 
             // Bitmap -> float[1 * 3 * inputH * inputW] (NCHW, 0.0f ~ 1.0f normalization)
