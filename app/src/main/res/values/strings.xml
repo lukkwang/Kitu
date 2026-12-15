@@ -14,6 +14,9 @@
     <!-- dialog -->
     <string name="dialog_object_detect_possible_guide_desc">Only the 80 objects listed below can be detected.</string>
 
+    <!-- icon desc -->
+    <string name="icon_desc_object_info_popup_open" translatable="false">Open object description popup</string>
+
     <!-- permission -->
     <string name="permission_camera">Camera permission is required.</string>
 
