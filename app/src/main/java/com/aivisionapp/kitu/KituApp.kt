@@ -181,12 +181,7 @@ fun KituAppLayout(
                     onErrorPopClose(uiState.bitmap)
                 },
                 text = {
-                    Text(stringResource(
-                        if (uiState.bitmap != null)
-                                R.string.error_object_detect
-                            else
-                                R.string.error_camera_phpto_capture)
-                    )
+                    Text(stringResource(uiState.errorMessageResId))
                 },
                 confirmButton = {
                     Button(onClick = {

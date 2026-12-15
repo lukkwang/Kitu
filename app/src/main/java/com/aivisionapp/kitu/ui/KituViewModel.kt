@@ -33,7 +33,7 @@ sealed interface CameraUiState {
     ) : CameraUiState
     data class Error(  // there are two error cases : phpoto capture error (no bitmap),  detecint error
         val bitmap: Bitmap?,  // only exist when state is Detected
-        val messageResId: Int  // Error Message Resource ID
+        val errorMessageResId: Int  // Error Message Resource ID
     ) : CameraUiState
 }
 
@@ -60,7 +60,7 @@ class KituViewModel(private val yoloDetector: YoloDetector) : ViewModel()
     fun setErrorState(bitmap: Bitmap?) {
         _uiState.value = CameraUiState.Error(
             bitmap = bitmap,
-            messageResId = if (bitmap != null) R.string.error_object_detect else R.string.error_camera_phpto_capture
+            errorMessageResId = if (bitmap != null) R.string.error_object_detect else R.string.error_camera_phpto_capture
         )
     }
 
