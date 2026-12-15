@@ -15,6 +15,9 @@
     <!-- dialog -->
     <string name="dialog_object_detect_possible_guide_desc">아래 객체 목록 80개만 탐지가 가능합니다.</string>
 
+    <!-- icon desc -->
+    <string name="icon_desc_object_info_popup_open">객체 설명 팝업 열기</string>
+
     <!-- permission -->
     <string name="permission_camera">카메라 권한이 필요합니다.</string>
 
