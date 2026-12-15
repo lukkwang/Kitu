@@ -534,7 +534,7 @@ fun gridArea(
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.Info,
-                                    contentDescription = "객체 설명 팝업 열기",
+                                    contentDescription = stringResource(R.string.icon_desc_object_info_popup_open),
                                     modifier = Modifier.size(16.dp)
                                 )
                             }
