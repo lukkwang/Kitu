@@ -64,6 +64,12 @@ class KituViewModel(private val yoloDetector: YoloDetector) : ViewModel()
         )
     }
 
+    fun setImageLoadErrorState() {
+        _uiState.value = CameraUiState.Error(
+            bitmap = null,
+            errorMessageResId = R.string.error_photo_file_load
+        )
+    }
 
 //    fun setErrorToPrevState(bitmap: Bitmap) {
 //        if (bitmap != null)
@@ -71,7 +77,6 @@ class KituViewModel(private val yoloDetector: YoloDetector) : ViewModel()
 //        else
 //            _uiState.value = CameraUiState.Preview
 //    }
-
 
     // when user click the AI object detection button
     fun runObjectDetection() {
