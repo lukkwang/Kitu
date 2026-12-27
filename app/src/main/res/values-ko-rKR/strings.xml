@@ -3,8 +3,9 @@
     <string name="app_name">Kitu</string>
 
     <!-- button -->
-    <string name="btn_take_photo">사진 촬영</string>
     <string name="btn_close">닫기</string>
+    <string name="btn_take_photo">사진 촬영</string>
+    <string name="btn_select_photo_file">사진 파일 선택</string>
     <string name="btn_object_detection">AI 객체 인식</string>
 
     <!-- grid -->
@@ -23,5 +24,6 @@
 
     <!-- error -->
     <string name="error_camera_phpto_capture">카메라 사진 촬영중에 에러가 발생하였습니다.</string>
+    <string name="error_photo_file_load">사진 파일을 로딩하는데 실패하였습니다.</string>
     <string name="error_object_detect">객체 인식중에 에러가 발생하였습니다.</string>
 </resources>

@@ -4,6 +4,7 @@
     <!-- button -->
     <string name="btn_close">Close</string>
     <string name="btn_take_photo">Take photo</string>
+    <string name="btn_select_photo_file">Select photo file</string>
     <string name="btn_object_detection">AI object detection</string>
 
     <!-- grid -->
@@ -22,5 +23,6 @@
 
     <!-- error -->
     <string name="error_camera_phpto_capture">An error occurred while taking a photo.</string>
+    <string name="error_photo_file_load">An error occurred while loading a photo file.</string>
     <string name="error_object_detect">An error occurred while detecting objects.</string>
 </resources>

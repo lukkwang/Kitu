@@ -2,6 +2,8 @@ package com.aivisionapp.kitu
 
 import android.graphics.Bitmap
 import android.util.Log
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.compose.CameraXViewfinder
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.SurfaceRequest
@@ -34,6 +36,7 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.rounded.FileOpen
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -77,9 +80,11 @@ import com.aivisionapp.kitu.ui.rememberCameraState
 import com.aivisionapp.kitu.ui.theme.KituTheme
 import com.aivisionapp.kitu.utils.getCurrentAppLanguage
 import com.aivisionapp.kitu.utils.rememberCameraPermissionState
+import com.aivisionapp.kitu.utils.loadBitmapFromUri
 import com.aivisionapp.kitu.yolo.DetectionResult
 import kotlinx.coroutines.launch
-
+import android.net.Uri
+import androidx.activity.result.PickVisualMediaRequest
 
 @Composable
 fun KituApp(
@@ -91,6 +96,7 @@ fun KituApp(
         uiState,
         onImageCapturing = { kituViewModel.setCapturingState() },
         onImageCaptured = { bitMap -> kituViewModel.setCapturedState(bitMap) },
+        onImageLoadError = { kituViewModel.setImageLoadErrorState() },
         onResetClick = { kituViewModel.resetToPreview() },
         onRunDetection = { kituViewModel.runObjectDetection() },
         onErrorCameraPhotoCapture = { kituViewModel.setErrorState(null) },
@@ -109,6 +115,7 @@ fun KituAppLayout(
     uiState: CameraUiState,
     onImageCapturing: () -> Unit,
     onImageCaptured: (Bitmap) -> Unit,
+    onImageLoadError: () -> Unit,
     onResetClick: () -> Unit,
     onRunDetection: () -> Unit,
     onErrorCameraPhotoCapture: () -> Unit,
@@ -158,6 +165,7 @@ fun KituAppLayout(
                     cameraState = cameraState,
                     onImageCapturing = onImageCapturing,
                     onImageCaptured = onImageCaptured,
+                    onImageLoadError = onImageLoadError,
                     onResetClick = onResetClick,
                     onErrorCameraPhotoCapture = onErrorCameraPhotoCapture,
                     onRunDetection = onRunDetection,
@@ -181,12 +189,7 @@ fun KituAppLayout(
                     onErrorPopClose(uiState.bitmap)
                 },
                 text = {
-                    Text(stringResource(
-                        if (uiState.bitmap != null)
-                                R.string.error_object_detect
-                            else
-                                R.string.error_camera_phpto_capture)
-                    )
+                    Text(stringResource(uiState.errorMessageResId))
                 },
                 confirmButton = {
                     Button(onClick = {
@@ -411,11 +414,28 @@ fun toolBarArea(
     cameraState: CameraState,
     onImageCapturing: () -> Unit,
     onImageCaptured: (Bitmap) -> Unit,
+    onImageLoadError: () -> Unit,
     onResetClick: () -> Unit,
     onErrorCameraPhotoCapture: () -> Unit,
     onRunDetection: () -> Unit
 ) {
+    val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
+
+    val photoPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            coroutineScope.launch {
+                val bitmap = loadBitmapFromUri(context, uri)
+                if (bitmap != null) {
+                    onImageCaptured(bitmap)
+                } else {
+                    onImageLoadError()
+                }
+            }
+        }
+    }
 
     // close button
     IconButton(
@@ -425,6 +445,21 @@ fun toolBarArea(
         Icon(
             imageVector = Icons.Default.Close,
             contentDescription = stringResource(R.string.btn_close)
+        )
+    }
+
+    // image file load button
+    IconButton(
+        onClick = {
+            photoPickerLauncher.launch(
+                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+            )
+        },
+        enabled = uiState is CameraUiState.Preview
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.FileOpen,
+            contentDescription = stringResource(R.string.btn_select_photo_file)
         )
     }
 
@@ -615,6 +650,7 @@ fun KituAppLayoutPreview() {
             CameraUiState.Preview,
             onImageCapturing = {},
             onImageCaptured = {},
+            onImageLoadError = {},
             onResetClick = {},
             onRunDetection = {},
             onErrorCameraPhotoCapture = {},

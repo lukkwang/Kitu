@@ -15,10 +15,7 @@ import com.aivisionapp.kitu.ui.theme.KituTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
-
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
             KituTheme {
                 Surface(
