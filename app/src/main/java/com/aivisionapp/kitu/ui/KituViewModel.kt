@@ -31,7 +31,7 @@ sealed interface CameraUiState {
         val bitmap: Bitmap,
         val detections: List<DetectionResult> = emptyList()
     ) : CameraUiState
-    data class Error(  // there are two error cases : phpoto capture error (no bitmap),  detecint error
+    data class Error(  // there are three errors (phpoto capture error (no bitmap),  detect error, photo file loading error (no bitmap))
         val bitmap: Bitmap?,  // only exist when state is Detected
         val errorMessageResId: Int  // Error Message Resource ID
     ) : CameraUiState
